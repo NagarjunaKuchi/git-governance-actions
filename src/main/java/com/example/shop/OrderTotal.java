@@ -1,0 +1,21 @@
+package com.example.shop;
+
+import java.math.BigDecimal;
+import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/** Adds up the prices in an order. */
+public final class OrderTotal {
+
+    private static final Logger LOG = LoggerFactory.getLogger(OrderTotal.class);
+
+    private OrderTotal() {
+    }
+
+    public static BigDecimal of(List<BigDecimal> prices) {
+        BigDecimal total = prices.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
+        LOG.debug("Order of {} items totals {}", prices.size(), total);
+        return total;
+    }
+}

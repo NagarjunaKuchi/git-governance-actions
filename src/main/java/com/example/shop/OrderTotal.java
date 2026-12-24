@@ -18,4 +18,12 @@ public final class OrderTotal {
         LOG.debug("Order of {} items totals {}", prices.size(), total);
         return total;
     }
+
+    /** Takes a percentage discount off a total. */
+    public static BigDecimal discounted(BigDecimal total, int percent) {
+        if (percent < 0 || percent > 100) {
+            throw new IllegalArgumentException("Discount must be between 0 and 100");
+        }
+        return total.subtract(total.multiply(BigDecimal.valueOf(percent)).movePointLeft(2));
+    }
 }

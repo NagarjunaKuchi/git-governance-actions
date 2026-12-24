@@ -17,4 +17,9 @@ class OrderTotalTest {
     void anEmptyOrderIsZero() {
         assertEquals(BigDecimal.ZERO, OrderTotal.of(List.of()));
     }
+
+    @Test
+    void takesTheDiscountOff() {
+        assertEquals(new BigDecimal("90.00"), OrderTotal.discounted(new BigDecimal("100.00"), 10));
+    }
 }

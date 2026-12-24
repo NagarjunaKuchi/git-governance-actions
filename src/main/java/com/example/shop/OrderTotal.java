@@ -1,6 +1,7 @@
 package com.example.shop;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,5 +18,14 @@ public final class OrderTotal {
         BigDecimal total = prices.stream().reduce(BigDecimal.ZERO, BigDecimal::add);
         LOG.debug("Order of {} items totals {}", prices.size(), total);
         return total;
+    }
+
+    /** Takes a percentage discount off a total. */
+    public static BigDecimal discounted(BigDecimal total, int percent) {
+        if (percent < 0 || percent > 100) {
+            throw new IllegalArgumentException("Discount must be between 0 and 100");
+        }
+        BigDecimal off = total.multiply(BigDecimal.valueOf(percent)).movePointLeft(2);
+        return total.subtract(off).setScale(2, RoundingMode.HALF_UP);
     }
 }

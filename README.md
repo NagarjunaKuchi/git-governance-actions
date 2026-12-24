@@ -1,26 +1,21 @@
 # git-governance-actions
 
-Pull request governance that runs entirely in GitHub Actions, with no server or database.
+A small Java project used to trial pull request governance that runs entirely in GitHub Actions.
+The workflows, rules and scripts live in the shared repository
+[NagarjunaKuchi/.github](https://github.com/NagarjunaKuchi/.github). This repository only calls them.
 
-| Step | What happens |
+| File here | Purpose |
 |---|---|
-| CI | build, unit tests, lint, dependency scan, secret scan |
-| Gate 1 (`gate-1`) | Fixed rules in `scripts/governance/gate.py`, using `governance/policy.json` |
-| AI review | A model on the runner comments. It never changes a result |
-| Gate 2 | A human approval, enforced by the branch ruleset |
-| After merge | CI and the secret scan run again on `main` |
+| `.github/workflows/governance.yml` | Calls the shared checks |
+| `.github/workflows/early-review.yml` | Dismisses an approval given before Gate 1 passed |
+| `.github/CODEOWNERS` | A change to these files needs a second person's approval |
+
+The old `scripts/` and `governance/` folders are no longer used and will be removed separately.
 
 ## Ruleset for `main` (Settings, Rules, Rulesets)
+- Require a pull request: 1 approval, squash only, dismiss stale approvals, approval of the latest push,
+  resolved conversations, **code owner review**
+- Require status checks: `governance / gate-1`, `governance / build`, `governance / unit-tests`,
+  `governance / lint`, `governance / dependency-scan`, `governance / secret-scan`
 
-- Require a pull request: 1 approval; dismiss stale approvals; require approval of the most recent push;
-  require conversation resolution; allowed merge methods: **squash only**
-- Require status checks: `gate-1`, `build`, `unit-tests`, `lint`, `dependency-scan`, `secret-scan`
-- Block force pushes and deletions
-
-Add your reviewer as a collaborator with write access, and list them in `governance/policy.json`.
-
-## Limits
-
-- A pull request can edit the workflow file that judges it. Reviewers must check every change under `.github/`.
-- A pull request from a fork gets a read-only token, so the report appears only in the job summary.
-- The model review is slow on a CPU runner and reads only the first part of a large change.
+Add your reviewer as a collaborator with write access.

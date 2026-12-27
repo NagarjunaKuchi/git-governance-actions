@@ -24,4 +24,11 @@ class OrderTotalTest {
         assertEquals(new BigDecimal("1.67"), OrderTotal.average(prices));
         assertEquals(BigDecimal.ZERO, OrderTotal.average(List.of()));
     }
+
+    @Test
+    void findsTheLowestPrice() {
+        List<BigDecimal> prices = List.of(new BigDecimal("3.00"), new BigDecimal("1.00"), new BigDecimal("2.00"));
+        assertEquals(new BigDecimal("1.00"), OrderTotal.lowest(prices));
+        assertEquals(BigDecimal.ZERO, OrderTotal.lowest(List.of()));
+    }
 }

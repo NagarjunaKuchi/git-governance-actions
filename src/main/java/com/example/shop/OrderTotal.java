@@ -27,4 +27,9 @@ public final class OrderTotal {
         }
         return of(prices).divide(BigDecimal.valueOf(prices.size()), 2, RoundingMode.HALF_UP);
     }
+
+    /** The lowest price, or zero for an empty order. */
+    public static BigDecimal lowest(List<BigDecimal> prices) {
+        return prices.stream().min(BigDecimal::compareTo).orElse(BigDecimal.ZERO);
+    }
 }

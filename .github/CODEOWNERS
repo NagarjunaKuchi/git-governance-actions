@@ -1,0 +1,4 @@
+# A pull request must not be able to change its own checks without a second person.
+/.github/           @Nagarjunakuchi88
+/.gitleaks.toml     @Nagarjunakuchi88
+/.gitleaksignore    @Nagarjunakuchi88

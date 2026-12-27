@@ -1,0 +1,17 @@
+# Dismisses an approval given before Gate 1 passed.
+name: Early review
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+
+jobs:
+  early-review:
+    uses: NagarjunaKuchi/.github/.github/workflows/early-review.yml@main
+    permissions:
+      contents: read
+      checks: read
+      pull-requests: write

@@ -17,4 +17,11 @@ class OrderTotalTest {
     void anEmptyOrderIsZero() {
         assertEquals(BigDecimal.ZERO, OrderTotal.of(List.of()));
     }
+
+    @Test
+    void averagesThePrices() {
+        List<BigDecimal> prices = List.of(new BigDecimal("1.00"), new BigDecimal("2.00"), new BigDecimal("2.00"));
+        assertEquals(new BigDecimal("1.67"), OrderTotal.average(prices));
+        assertEquals(BigDecimal.ZERO, OrderTotal.average(List.of()));
+    }
 }

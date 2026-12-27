@@ -1,0 +1,17 @@
+# Comment /recheck on a pull request to run its checks again.
+name: Recheck
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+jobs:
+  recheck:
+    uses: NagarjunaKuchi/.github/.github/workflows/recheck.yml@main
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: write

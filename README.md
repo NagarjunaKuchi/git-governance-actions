@@ -19,3 +19,5 @@ The old `scripts/` and `governance/` folders are no longer used and will be remo
   `governance / lint`, `governance / dependency-scan`, `governance / secret-scan`
 
 Add your reviewer as a collaborator with write access.
+
+Comment `/recheck` on a pull request to run its checks again.

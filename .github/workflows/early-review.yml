@@ -1,9 +1,9 @@
-# Dismisses an approval given before Gate 1 passed.
-name: Early review
+# Dismisses an early approval and keeps the review tracker and labels up to date.
+name: Review status
 
 on:
   pull_request_review:
-    types: [submitted]
+    types: [submitted, dismissed]
 
 permissions:
   contents: read

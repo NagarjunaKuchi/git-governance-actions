@@ -21,3 +21,5 @@ jobs:
       contents: read
       issues: read
       pull-requests: write
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

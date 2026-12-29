@@ -5,7 +5,7 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, edited, ready_for_review]
   push:
-    branches: [main]
+    branches: [main, test/reasons]
 
 permissions:
   contents: read
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   governance:
-    uses: NagarjunaKuchi/.github/.github/workflows/governance.yml@main
+    uses: NagarjunaKuchi/.github/.github/workflows/governance.yml@test/failure-reasons
     permissions:
       contents: read
       issues: read

@@ -9,5 +9,6 @@ class DeliveryFeeTest {
     @Test
     void works() {
         assertEquals(40, DeliveryFee.forOrder(100));
+        assertEquals(0, DeliveryFee.forOrder(600));
     }
 }

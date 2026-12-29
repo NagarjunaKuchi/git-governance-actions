@@ -49,6 +49,6 @@ public final class PriceBand {
     }
 
     public static boolean isVip(String tier) {
-        return tier == "VIP";
+        return "VIP".equals(tier);
     }
 }
